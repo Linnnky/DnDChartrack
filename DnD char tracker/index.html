@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Ficha de D&D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: #0f380f;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 4px);
+            min-height: 100vh;
+            padding: 20px;
+            color: #0f380f;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            color: #9bbc0f;
+            margin-bottom: 30px;
+            font-size: 1.5em;
+            text-shadow: 4px 4px 0px #0f380f;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: #9bbc0f;
+            border: 8px solid #0f380f;
+            box-shadow: 
+                0 0 0 4px #9bbc0f,
+                8px 8px 0 4px #0f380f;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .card h2 {
+            color: #0f380f;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            text-align: center;
+            padding: 10px;
+            background: #306230;
+            color: #9bbc0f;
+            border: 4px solid #0f380f;
+            line-height: 1.6;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #306230;
+            color: #9bbc0f;
+            border: 4px solid #0f380f;
+            cursor: pointer;
+            font-size: 10px;
+            font-family: 'Press Start 2P', cursive;
+            box-shadow: 4px 4px 0 #0f380f;
+            transition: all 0.1s;
+            line-height: 1.6;
+        }
+
+        button:hover {
+            background: #0f380f;
+            color: #9bbc0f;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #0f380f;
+        }
+
+        button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 #0f380f;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 56, 15, 0.95);
+            z-index: 9999;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #9bbc0f;
+            border: 8px solid #0f380f;
+            box-shadow: 0 0 0 4px #9bbc0f, 8px 8px 0 4px #0f380f;
+            padding: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 4px dashed #0f380f;
+        }
+
+        .modal-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1em;
+            color: #0f380f;
+            line-height: 1.6;
+        }
+
+        .modal-close {
+            background: #8b1a1a;
+            color: #ff6b6b;
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .spell-item {
+            background: #8bac0f;
+            border: 4px solid #0f380f;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .spell-item.used {
+            opacity: 0.4;
+            background: #306230;
+        }
+
+        .spell-check {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+        }
+
+        .spell-check input {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            border: 3px solid #0f380f;
+        }
+
+        .spell-info {
+            flex: 1;
+        }
+
+        .spell-name-modal {
+            font-size: 0.9em;
+            font-weight: 700;
+            color: #0f380f;
+            font-family: 'Press Start 2P', cursive;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .spell-meta {
+            color: #0f380f;
+            margin: 5px 0;
+            font-size: 0.7em;
+            line-height: 1.6;
+        }
+
+        .spell-desc {
+            margin-top: 10px;
+            padding: 10px;
+            background: #306230;
+            color: #9bbc0f;
+            border: 2px solid #0f380f;
+            font-size: 0.65em;
+            line-height: 1.6;
+        }
+
+        .user-badge {
+            background: #306230;
+            color: #9bbc0f;
+            padding: 8px 15px;
+            border: 4px solid #0f380f;
+            font-size: 0.5em;
+            margin-left: 10px;
+            box-shadow: 2px 2px 0 #0f380f;
+        }
+
+        .logout-btn {
+            background: #8b1a1a;
+            color: #ff6b6b;
+            padding: 8px 16px;
+            font-size: 8px;
+            margin-left: 10px;
+        }
+
+        .saved-user {
+            background: #8bac0f;
+            padding: 12px;
+            margin: 8px 0;
+            border: 4px solid #0f380f;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: all 0.1s;
+            line-height: 1.6;
+        }
+
+        .saved-user:hover {
+            background: #306230;
+            color: #9bbc0f;
+            transform: translate(2px, 2px);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 4px solid #0f380f;
+            font-size: 12px;
+            background: #8bac0f;
+            font-family: 'Press Start 2P', cursive;
+            color: #0f380f;
+            box-shadow: inset 2px 2px 0 #306230;
+            line-height: 1.6;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            background: #9bbc0f;
+            box-shadow: inset 2px 2px 0 #306230, 0 0 0 2px #ff6b6b;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #0f380f;
+            font-weight: 700;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7em;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-button {
+            padding: 12px 20px;
+            background: #8bac0f;
+            color: #0f380f;
+            font-size: 9px;
+        }
+
+        .tab-button.active {
+            background: #306230;
+            color: #9bbc0f;
+            box-shadow: inset 4px 4px 0 #0f380f;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h3 {
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        p {
+            font-size: 0.7em;
+            line-height: 1.8;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.98; }
+            50% { opacity: 1; }
+            100% { opacity: 0.98; }
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: flicker 0.15s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loginScreen">
+            <div class="card" style="max-width: 500px; margin: 100px auto;">
+                <h2>[ * WELCOME * ]</h2>
+                <p style="text-align: center; margin-bottom: 20px;">>>> ENTER YOUR NAME <<<</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>[ PLAYER NAME ]</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <button type="submit" style="width: 100%;">> START GAME <<</button>
+                </form>
+                <div id="usersList" style="margin-top: 20px;">
+                    <p style="text-align: center; color: #0f380f; font-size: 0.7em; margin: 15px 0;">[ SAVED PLAYERS ]</p>
+                    <div id="savedUsers"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mainContent" style="display: none;">
+            <h1 id="mainTitle">=== D&D GRIMOIRE ===</h1>
+
+            <div class="tabs">
+                <button class="tab-button active" onclick="showTab('character')">[ HERO ]</button>
+                <button class="tab-button" onclick="showTab('spells')">[ SPELLS ]</button>
+            </div>
+
+            <div id="character" class="tab-content active">
+                <div class="card">
+                    <h2>[ * CHARACTER * ]</h2>
+                    <div class="form-group">
+                        <label>[ NAME ]</label>
+                        <input type="text" id="charName">
+                    </div>
+                    <div class="form-group">
+                        <label>[ CLASS ]</label>
+                        <select id="charClass">
+                            <option>DRUID</option>
+                            <option>CLERIC</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>[ LEVEL ]</label>
+                        <input type="number" id="charLevel" min="1" max="20" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>[ RACE ]</label>
+                        <input type="text" id="charRace" placeholder="ELF, HUMAN...">
+                    </div>
+                    
+                    <h3 style="color: #0f380f; margin: 20px 0 15px 0; font-family: 'Press Start 2P', cursive; text-align: center;">[ === STATS === ]</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                        <div class="form-group">
+                            <label>[ STR ]</label>
+                            <input type="number" id="charStr" min="1" max="20" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>[ DEX ]</label>
+                            <input type="number" id="charDex" min="1" max="20" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>[ CON ]</label>
+                            <input type="number" id="charCon" min="1" max="20" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>[ INT ]</label>
+                            <input type="number" id="charInt" min="1" max="20" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>[ WIS ]</label>
+                            <input type="number" id="charWis" min="1" max="20" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>[ CHA ]</label>
+                            <input type="number" id="charCha" min="1" max="20" value="10">
+                        </div>
+                    </div>
+                    
+                    <button onclick="saveCharacter()" style="width: 100%; margin-top: 20px;">[ * SAVE * ]</button>
+                </div>
+            </div>
+
+            <div id="spells" class="tab-content">
+                <div class="card">
+                    <h2>[ * SPELL SETS * ]</h2>
+                    <input type="text" id="setName" placeholder="SET NAME..." style="margin-bottom: 10px;">
+                    <button onclick="createSet()" style="width: 100%;">[ + NEW SET ]</button>
+                    <div id="setsContainer" style="margin-top: 20px;"></div>
+                </div>
+
+                <div class="card">
+                    <h2>[ * LOAD SPELLS * ]</h2>
+                    <button onclick="loadClericSpells()" style="width: 48%; margin-right: 4%;">[ CLERIC ]</button>
+                    <button onclick="loadDruidSpells()" style="width: 48%;">[ DRUID ]</button>
+                </div>
+
+                <div class="card">
+                    <h2>[ * GRIMOIRE * ]</h2>
+                    <div id="spellsContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="spellsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">[ SPELLS ]</h2>
+                <button class="modal-close" onclick="closeModal()">X</button>
+            </div>
+            <button onclick="resetUsedSpells()" style="width: 100%; margin-bottom: 20px; background: #1a5c1a; color: #9bbc0f;">
+                [ NEW DAY ]
+            </button>
+            <div id="modalSpellsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let spells = [];
+        let spellSets = [];
+        let activeSet = null;
+        let usedSpells = [];
+
+        const spellDB = {
+            cleric: [
+                { name: "Guía", level: "Truco", school: "Adivinación", desc: "Toca criatura. Puede tirar 1d4 y añadirlo a prueba de característica antes de que finalice el conjuro." },
+                { name: "Llama Sagrada", level: "Truco", school: "Evocación", desc: "Luz radiante desciende. Salvación Destreza o 1d8 radiante. Sin beneficio de cobertura." },
+                { name: "Luz", level: "Truco", school: "Evocación", desc: "Objeto desprende luz brillante 20 pies y luz tenue 20 pies adicionales durante 1 hora." },
+                { name: "Piedad con los Moribundos", level: "Truco", school: "Necromancia", desc: "Toca criatura viva con 0 PG. La criatura se estabiliza." },
+                { name: "Reparar", level: "Truco", school: "Transmutación", desc: "Repara una rotura o desgarro en objeto menor de 1 pie en cualquier dimensión." },
+                { name: "Resistencia", level: "Truco", school: "Abjuración", desc: "Toca criatura. Puede tirar 1d4 y añadirlo a tirada de salvación antes de que finalice." },
+                { name: "Taumaturgia", level: "Truco", school: "Transmutación", desc: "Manifiestas signo menor de poder: voz retumba, llamas parpadean, temblores, sonidos, luz." },
+                { name: "Bendición", level: "1", school: "Encantamiento", desc: "Hasta 3 criaturas pueden tirar 1d4 adicional en tiradas de ataque o salvación." },
+                { name: "Crear o Destruir Agua", level: "1", school: "Transmutación", desc: "Creas hasta 10 galones de agua limpia o destruyes 10 galones de agua." },
+                { name: "Curar Heridas", level: "1", school: "Evocación", desc: "Criatura tocada recupera 1d8 + modificador Sabiduría PG." },
+                { name: "Detectar el Bien y el Mal", level: "1", school: "Adivinación", desc: "Sabes si hay aberración, celestial, elemental, hada, infernal o no-muerto a 30 pies." },
+                { name: "Detectar Magia", level: "1", school: "Adivinación", desc: "Sientes presencia de magia a 30 pies durante 10 minutos." },
+                { name: "Detectar Venenos y Enfermedades", level: "1", school: "Adivinación", desc: "Sientes presencia de venenos, criaturas venenosas y enfermedades a 30 pies." },
+                { name: "Escudo de Fe", level: "1", school: "Abjuración", desc: "Campo centelleante otorga bonificador +2 a CA durante 10 minutos." },
+                { name: "Infligir Heridas", level: "1", school: "Necromancia", desc: "Ataque de conjuro cuerpo a cuerpo. Si acierta, objetivo sufre 3d10 daño necrótico." },
+                { name: "Orden Imperiosa", level: "1", school: "Encantamiento", desc: "Orden de una palabra: Acércate, Suelta, Huye, Cae, Alto. Salvación Sabiduría o cumple." },
+                { name: "Palabra de Curación", level: "1", school: "Evocación", desc: "Criatura recupera 1d4 + modificador Sabiduría PG. Acción bonus." },
+                { name: "Perdición", level: "1", school: "Encantamiento", desc: "Hasta 3 criaturas deben tirar 1d4 y restar de sus ataques o salvaciones." },
+                { name: "Protección contra Bien y Mal", level: "1", school: "Abjuración", desc: "Protección contra aberraciones, celestiales, elementales, hadas, infernales, no-muertos." },
+                { name: "Purificar Comida y Bebida", level: "1", school: "Transmutación", desc: "Comida y bebida en esfera 5 pies son purificadas, libres de veneno y enfermedad." },
+                { name: "Saeta Guiada", level: "1", school: "Adivinación", desc: "Próximo ataque a distancia con ventaja. Si acierta, +1d6 daño de fuerza." },
+                { name: "Santuario", level: "1", school: "Abjuración", desc: "Atacantes deben hacer salvación Sabiduría o no pueden atacar al protegido." },
+                { name: "Arma Espiritual", level: "2", school: "Evocación", desc: "Arma flotante ataca causando 1d8 + modificador. Acción bonus." },
+                { name: "Augurio", level: "2", school: "Adivinación", desc: "Augurio sobre acción en próximos 30 minutos: Bienaventuranza, Aflicción, Ambos o Nada." },
+                { name: "Auxilio", level: "2", school: "Abjuración", desc: "Hasta 3 criaturas aumentan PG máximos y actuales en 5 durante 8 horas." },
+                { name: "Calmar Emociones", level: "2", school: "Encantamiento", desc: "Suprimes emociones en esfera 20 pies. Puedes suprimir encantado/asustado o indiferencia." },
+                { name: "Detectar Trampas", level: "2", school: "Adivinación", desc: "Sientes presencia de trampas dentro de línea de visión a 120 pies." },
+                { name: "Dulce Descanso", level: "2", school: "Necromancia", desc: "Cadáver tocado está protegido de convertirse en no-muerto." },
+                { name: "Inmovilizar Persona", level: "2", school: "Encantamiento", desc: "Humanoide queda paralizado. Salvación Sabiduría al final de cada turno." },
+                { name: "Llama Permanente", level: "2", school: "Evocación", desc: "Llama equivalente a antorcha brota de objeto. No crea calor ni consume oxígeno." },
+                { name: "Localizar Objeto", level: "2", school: "Adivinación", desc: "Sientes dirección hacia objeto familiar a 1,000 pies o menos." },
+                { name: "Plegaria de Curación", level: "2", school: "Evocación", desc: "Hasta 6 criaturas recuperan 2d8 + modificador Sabiduría PG. 10 minutos." },
+                { name: "Potenciar Característica", level: "2", school: "Transmutación", desc: "Objetivo gana +2 a una característica elegida: FUE, DES, CON, INT, SAB o CAR." },
+                { name: "Protección contra Veneno", level: "2", school: "Abjuración", desc: "Neutraliza veneno. Ventaja contra envenenamiento y resistencia a daño veneno 1 hora." },
+                { name: "Restauración Menor", level: "2", school: "Abjuración", desc: "Finaliza enfermedad o condición: ceguera, sordera, parálisis o envenenamiento." },
+                { name: "Silencio", level: "2", school: "Ilusión", desc: "Esfera 20 pies donde no se puede crear ni pasar sonido durante 10 minutos." },
+                { name: "Sordera/Ceguera", level: "2", school: "Necromancia", desc: "Criatura queda ciega o sorda. Salvación Constitución. Puede repetir al final de turno." },
+                { name: "Vínculo Protector", level: "2", school: "Abjuración", desc: "Objetivo +1 CA y salvaciones, resistencia a todo daño. Tú sufres mismo daño." },
+                { name: "Zona de Verdad", level: "2", school: "Encantamiento", desc: "Esfera 15 pies. Criaturas no pueden mentir deliberadamente si fallan salvación Carisma." }
+            ],
+            druid: [
+                { name: "Crear Llama", level: "Truco", school: "Conjuración", desc: "Llama en mano. Puedes atacar con ella causando 1d8 fuego a 30 pies." },
+                { name: "Garrote", level: "Truco", school: "Transmutación", desc: "Bastón usa modificador de conjuro para atacar, dado daño 1d8. 1 minuto." },
+                { name: "Guía", level: "Truco", school: "Adivinación", desc: "Criatura puede tirar 1d4 y añadirlo a prueba de característica." },
+                { name: "Reparar", level: "Truco", school: "Transmutación", desc: "Repara rotura o desgarro en objeto menor de 1 pie." },
+                { name: "Resistencia", level: "Truco", school: "Abjuración", desc: "Criatura puede tirar 1d4 y añadirlo a salvación." },
+                { name: "Rociada Venenosa", level: "Truco", school: "Conjuración", desc: "Gas tóxico. Salvación Constitución o 1d12 daño veneno." },
+                { name: "Saber Druídico", level: "Truco", school: "Transmutación", desc: "Predices clima, flor florece, efecto sensorial, enciendes/apagas llama." },
+                { name: "Buenas Bayas", level: "1", school: "Transmutación", desc: "10 bayas. Cada una restaura 1 PG y alimenta por un día." },
+                { name: "Crear o Destruir Agua", level: "1", school: "Transmutación", desc: "Creas 10 galones agua o destruyes agua/niebla en cubo 30 pies." },
+                { name: "Curar Heridas", level: "1", school: "Evocación", desc: "Criatura recupera 1d8 + modificador Sabiduría PG." },
+                { name: "Detectar Magia", level: "1", school: "Adivinación", desc: "Sientes presencia de magia a 30 pies durante 10 minutos." },
+                { name: "Detectar Venenos y Enfermedades", level: "1", school: "Adivinación", desc: "Sientes venenos, criaturas venenosas y enfermedades a 30 pies." },
+                { name: "Encantar Animal", level: "1", school: "Encantamiento", desc: "Bestia con Inteligencia 3 o menos queda encantada si falla salvación Sabiduría." },
+                { name: "Enmarañar", level: "1", school: "Conjuración", desc: "Plantas en 20 pies. Criaturas quedan apresadas si fallan salvación Fuerza." },
+                { name: "Fuego Feérico", level: "1", school: "Evocación", desc: "Objetos en cubo 20 pies contorneados en luz. Ataques tienen ventaja, no invisibilidad." },
+                { name: "Hablar con Animales", level: "1", school: "Adivinación", desc: "Comprendes y comunicas con bestias durante 10 minutos." },
+                { name: "Hechizar Persona", level: "1", school: "Encantamiento", desc: "Humanoide encantado te considera conocido amistoso. Salvación Sabiduría." },
+                { name: "Nube de Oscurecimiento", level: "1", school: "Conjuración", desc: "Esfera 20 pies de niebla fuertemente oscurecida. Viento moderado dispersa." },
+                { name: "Ola Atronadora", level: "1", school: "Evocación", desc: "Cubo 15 pies. Salvación Constitución o 2d8 trueno y empujadas 10 pies." },
+                { name: "Palabra de Curación", level: "1", school: "Evocación", desc: "Criatura recupera 1d4 + modificador Sabiduría PG. Acción bonus." },
+                { name: "Protección contra Bien y Mal", level: "1", school: "Abjuración", desc: "Protección contra aberraciones, celestiales, elementales, hadas, infernales, no-muertos." },
+                { name: "Purificar Comida y Bebida", level: "1", school: "Transmutación", desc: "Comida y bebida en esfera 5 pies purificadas, sin veneno ni enfermedad." },
+                { name: "Salto", level: "1", school: "Transmutación", desc: "Distancia de salto se triplica durante 1 minuto." },
+                { name: "Zancada Prodigiosa", level: "1", school: "Transmutación", desc: "Velocidad aumenta 10 pies durante 1 hora." },
+                { name: "Agrandar/Reducir", level: "2", school: "Transmutación", desc: "Criatura/objeto más grande o pequeño. Doble o mitad dimensiones." },
+                { name: "Augurio", level: "2", school: "Adivinación", desc: "Augurio sobre acción próximos 30 minutos: Bienaventuranza, Aflicción, Ambos, Nada." },
+                { name: "Calentar Metal", level: "2", school: "Transmutación", desc: "Metal al rojo vivo. Criaturas en contacto 2d8 fuego. Repetible con acción bonus." },
+                { name: "Crecimiento Espinoso", level: "2", school: "Transmutación", desc: "Radio 20 pies terreno difícil. 2d4 perforante por cada 5 pies recorridos." },
+                { name: "Detectar Trampas", level: "2", school: "Adivinación", desc: "Sientes trampas dentro de línea de visión a 120 pies." },
+                { name: "Esfera de Llamas", level: "2", school: "Conjuración", desc: "Esfera 5 pies. Criaturas a 5 pies al terminar turno: salvación Destreza o 2d6 fuego." },
+                { name: "Hoja de Fuego", level: "2", school: "Evocación", desc: "Arma envuelta en llamas. Se vuelve mágica y causa +1d6 fuego." },
+                { name: "Inmovilizar Persona", level: "2", school: "Encantamiento", desc: "Humanoide paralizado. Salvación Sabiduría al final de cada turno." },
+                { name: "Llamar Relámpago", level: "2", school: "Evocación", desc: "Nube tormentosa. Rayo causa 3d10 rayo. Salvación Destreza mitad." },
+                { name: "Llama Permanente", level: "2", school: "Evocación", desc: "Llama equivalente a antorcha. No crea calor ni consume oxígeno." },
+                { name: "Localizar Animales o Plantas", level: "2", school: "Adivinación", desc: "Dirección y distancia a bestia o planta más cercana a 5 millas." },
+                { name: "Localizar Objeto", level: "2", school: "Adivinación", desc: "Sientes dirección hacia objeto familiar a 1,000 pies o menos." },
+                { name: "Mensajero Animal", level: "2", school: "Encantamiento", desc: "Bestia Diminuta entrega mensaje 25 palabras. Viaja 50 millas por día." },
+                { name: "Pasar sin Rastro", level: "2", school: "Abjuración", desc: "Tú y aliados 30 pies: +10 Sigilo, no rastreables excepto magia." },
+                { name: "Piel de Corteza", level: "2", school: "Transmutación", desc: "Piel como corteza. CA mínima 16 durante 1 hora." },
+                { name: "Potenciar Característica", level: "2", school: "Transmutación", desc: "Ventaja en pruebas de característica elegida: FUE, DES, CON, INT, SAB o CAR." },
+                { name: "Protección contra Veneno", level: "2", school: "Abjuración", desc: "Neutraliza veneno. Ventaja contra envenenamiento, resistencia veneno 1 hora." },
+                { name: "Ráfaga de Viento", level: "2", school: "Evocación", desc: "Línea 60x10 pies viento. Salvación Fuerza o empujadas 15 pies." },
+                { name: "Rayo de Luna", level: "2", school: "Evocación", desc: "Cilindro 5 pies radio, 40 alto. Al comenzar turno: salvación Constitución o 2d10 radiante." },
+                { name: "Restauración Menor", level: "2", school: "Abjuración", desc: "Finaliza enfermedad o condición: ceguera, sordera, parálisis, envenenamiento." },
+                { name: "Visión en la Oscuridad", level: "2", school: "Transmutación", desc: "Otorgas visión en oscuridad 60 pies durante 8 horas." }
+            ]
+        };
+
+        document.getElementById('loginForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            if (username) login(username);
+        });
+
+        function login(username) {
+            currentUser = username;
+            let users = JSON.parse(localStorage.getItem('dnd_users')) || [];
+            if (!users.includes(username)) {
+                users.push(username);
+                localStorage.setItem('dnd_users', JSON.stringify(users));
+            }
+            loadUserData();
+            loadCharacter();
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('mainTitle').innerHTML = '=== D&D GRIMOIRE ===<span class="user-badge">' + currentUser + '</span><button class="logout-btn" onclick="logout()">[ EXIT ]</button>';
+            displayAll();
+        }
+
+        function logout() {
+            if (confirm('[ EXIT GAME? ]')) {
+                location.reload();
+            }
+        }
+
+        function displaySavedUsers() {
+            const users = JSON.parse(localStorage.getItem('dnd_users')) || [];
+            const container = document.getElementById('savedUsers');
+            if (users.length === 0) {
+                container.innerHTML = '<p style="text-align:center;font-size:0.7em;">[ NO PLAYERS ]</p>';
+                return;
+            }
+            container.innerHTML = '';
+            users.forEach(user => {
+                const div = document.createElement('div');
+                div.className = 'saved-user';
+                div.textContent = '> ' + user;
+                div.onclick = () => document.getElementById('username').value = user;
+                container.appendChild(div);
+            });
+        }
+
+        function saveUserData() {
+            if (!currentUser) return;
+            const prefix = 'user_' + currentUser + '_';
+            localStorage.setItem(prefix + 'spells', JSON.stringify(spells));
+            localStorage.setItem(prefix + 'sets', JSON.stringify(spellSets));
+            localStorage.setItem(prefix + 'usedSpells', JSON.stringify(usedSpells));
+            if (activeSet) localStorage.setItem(prefix + 'activeSet', JSON.stringify(activeSet.id));
+        }
+
+        function loadUserData() {
+            if (!currentUser) return;
+            const prefix = 'user_' + currentUser + '_';
+            spells = JSON.parse(localStorage.getItem(prefix + 'spells')) || [];
+            spellSets = JSON.parse(localStorage.getItem(prefix + 'sets')) || [];
+            usedSpells = JSON.parse(localStorage.getItem(prefix + 'usedSpells')) || [];
+            const activeSetId = JSON.parse(localStorage.getItem(prefix + 'activeSet'));
+            if (activeSetId) activeSet = spellSets.find(s => s.id === activeSetId);
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function saveCharacter() {
+            const character = {
+                name: document.getElementById('charName').value,
+                class: document.getElementById('charClass').value,
+                level: document.getElementById('charLevel').value,
+                race: document.getElementById('charRace').value,
+                strength: document.getElementById('charStr').value,
+                dexterity: document.getElementById('charDex').value,
+                constitution: document.getElementById('charCon').value,
+                intelligence: document.getElementById('charInt').value,
+                wisdom: document.getElementById('charWis').value,
+                charisma: document.getElementById('charCha').value
+            };
+            
+            if (!currentUser) return alert('[ ERROR: NO USER ]');
+            const prefix = 'user_' + currentUser + '_';
+            localStorage.setItem(prefix + 'character', JSON.stringify(character));
+            alert('[ * SAVED * ]');
+        }
+
+        function loadCharacter() {
+            if (!currentUser) return;
+            const prefix = 'user_' + currentUser + '_';
+            const saved = localStorage.getItem(prefix + 'character');
+            if (!saved) return;
+            const character = JSON.parse(saved);
+            document.getElementById('charName').value = character.name || '';
+            document.getElementById('charClass').value = character.class || 'DRUID';
+            document.getElementById('charLevel').value = character.level || 1;
+            document.getElementById('charRace').value = character.race || '';
+            document.getElementById('charStr').value = character.strength || 10;
+            document.getElementById('charDex').value = character.dexterity || 10;
+            document.getElementById('charCon').value = character.constitution || 10;
+            document.getElementById('charInt').value = character.intelligence || 10;
+            document.getElementById('charWis').value = character.wisdom || 10;
+            document.getElementById('charCha').value = character.charisma || 10;
+        }
+
+        function createSet() {
+            const name = document.getElementById('setName').value.trim();
+            if (!name) return alert('[ ENTER NAME ]');
+            spellSets.push({ id: Date.now(), name: name, spellIds: [] });
+            document.getElementById('setName').value = '';
+            saveUserData();
+            displaySets();
+            alert('[ SET CREATED ]');
+        }
+
+        function displaySets() {
+            const container = document.getElementById('setsContainer');
+            if (spellSets.length === 0) {
+                container.innerHTML = '<p style="font-size:0.7em;text-align:center;">[ NO SETS ]</p>';
+                return;
+            }
+            container.innerHTML = '';
+            spellSets.forEach(set => {
+                const div = document.createElement('div');
+                div.style.cssText = 'background:#8bac0f;border:4px solid #0f380f;padding:15px;margin:10px 0;';
+                div.innerHTML = '<strong style="font-size:0.8em;">' + set.name + '</strong><br><span style="font-size:0.65em;">(' + set.spellIds.length + ' SPELLS)</span><br><button onclick="activateSet(' + set.id + ')" style="margin-top:10px;font-size:9px;padding:8px 16px;">[ VIEW ]</button> <button onclick="deleteSet(' + set.id + ')" style="background:#8b1a1a;color:#ff6b6b;font-size:9px;padding:8px 16px;">[ DEL ]</button>';
+                container.appendChild(div);
+            });
+        }
+
+        function activateSet(setId) {
+            const set = spellSets.find(s => s.id === setId);
+            if (!set) return;
+            activeSet = set;
+            spells.forEach(spell => spell.prepared = false);
+            set.spellIds.forEach(spellId => {
+                const spell = spells.find(s => s.id === spellId);
+                if (spell) spell.prepared = true;
+            });
+            saveUserData();
+            openModal();
+        }
+
+        function deleteSet(setId) {
+            if (confirm('[ DELETE? ]')) {
+                spellSets = spellSets.filter(s => s.id !== setId);
+                if (activeSet && activeSet.id === setId) activeSet = null;
+                saveUserData();
+                displaySets();
+            }
+        }
+
+        function loadClericSpells() {
+            let count = 0;
+            spellDB.cleric.forEach(s => {
+                if (!spells.some(sp => sp.name === s.name)) {
+                    spells.push({ id: Date.now() + Math.random(), name: s.name, level: s.level, school: s.school, desc: s.desc, prepared: false, sets: [] });
+                    count++;
+                }
+            });
+            saveUserData();
+            displaySpells();
+            alert('[ +' + count + ' SPELLS ]');
+        }
+
+        function loadDruidSpells() {
+            let count = 0;
+            spellDB.druid.forEach(s => {
+                if (!spells.some(sp => sp.name === s.name)) {
+                    spells.push({ id: Date.now() + Math.random(), name: s.name, level: s.level, school: s.school, desc: s.desc, prepared: false, sets: [] });
+                    count++;
+                }
+            });
+            saveUserData();
+            displaySpells();
+            alert('[ +' + count + ' SPELLS ]');
+        }
+
+        function displaySpells() {
+            const container = document.getElementById('spellsContainer');
+            if (spells.length === 0) {
+                container.innerHTML = '<p style="font-size:0.7em;text-align:center;">[ NO SPELLS ]</p>';
+                return;
+            }
+            container.innerHTML = '';
+            spells.forEach(spell => {
+                const div = document.createElement('div');
+                div.style.cssText = 'background:#306230;color:#9bbc0f;padding:15px;margin:10px 0;border:4px solid #0f380f;';
+                div.innerHTML = '<strong style="font-size:1em;">' + spell.name + '</strong><br><em style="font-size:0.7em;">' + (spell.level === 'Truco' ? 'CANTRIP' : 'LV.' + spell.level) + ' - ' + spell.school + '</em><br><p style="margin-top:10px;font-size:0.65em;line-height:1.6;">' + spell.desc + '</p><button onclick="addToSet(' + spell.id + ')" style="margin-top:10px;background:#1a5c1a;font-size:9px;padding:8px;">[ + TO SET ]</button>';
+                container.appendChild(div);
+            });
+        }
+
+        function addToSet(spellId) {
+            if (spellSets.length === 0) return alert('[ CREATE SET FIRST ]');
+            const setNames = spellSets.map((s, i) => (i+1) + '. ' + s.name).join('\n');
+            const sel = prompt('[ SELECT SET ]\n\n' + setNames + '\n\nNUMBER:');
+            if (!sel) return;
+            const idx = parseInt(sel) - 1;
+            if (idx < 0 || idx >= spellSets.length) return alert('[ INVALID ]');
+            const set = spellSets[idx];
+            if (set.spellIds.includes(spellId)) return alert('[ ALREADY IN SET ]');
+            set.spellIds.push(spellId);
+            saveUserData();
+            displaySets();
+            alert('[ ADDED ]');
+        }
+
+        function openModal() {
+            if (!activeSet) return;
+            document.getElementById('modalTitle').textContent = '[ ' + activeSet.name + ' ]';
+            displayModalSpells();
+            document.getElementById('spellsModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('spellsModal').classList.remove('active');
+        }
+
+        function displayModalSpells() {
+            const container = document.getElementById('modalSpellsContainer');
+            const activeSpells = spells.filter(s => activeSet.spellIds.includes(s.id));
+            if (activeSpells.length === 0) {
+                container.innerHTML = '<p style="font-size:0.7em;text-align:center;">[ NO SPELLS IN SET ]</p>';
+                return;
+            }
+            container.innerHTML = '';
+            activeSpells.forEach(spell => {
+                const isUsed = usedSpells.includes(spell.id);
+                const div = document.createElement('div');
+                div.className = 'spell-item' + (isUsed ? ' used' : '');
+                div.innerHTML = '<div class="spell-check"><input type="checkbox" ' + (isUsed ? 'checked' : '') + ' onchange="toggleUsed(' + spell.id + ')"><small style="font-size:0.6em;">USED</small></div><div class="spell-info"><div class="spell-name-modal">' + spell.name + '</div><div class="spell-meta">' + (spell.level === 'Truco' ? 'CANTRIP' : 'LV.' + spell.level) + ' - ' + spell.school + '</div><div class="spell-desc">' + spell.desc + '</div></div>';
+                container.appendChild(div);
+            });
+        }
+
+        function toggleUsed(spellId) {
+            const idx = usedSpells.indexOf(spellId);
+            if (idx > -1) {
+                usedSpells.splice(idx, 1);
+            } else {
+                usedSpells.push(spellId);
+            }
+            saveUserData();
+            displayModalSpells();
+        }
+
+        function resetUsedSpells() {
+            if (confirm('[ RESET ALL? ]')) {
+                usedSpells = [];
+                saveUserData();
+                displayModalSpells();
+                alert('[ RESET DONE ]');
+            }
+        }
+
+        function displayAll() {
+            displaySets();
+            displaySpells();
+        }
+
+        window.addEventListener('load', () => {
+            displaySavedUsers();
+        });
+    </script>
+</body>
+</html>

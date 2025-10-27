@@ -1,0 +1,706 @@
+# 🎲 D&D Character Tracker - Grimorio Digital
+
+**Proyecto de gestión de personajes para Dungeons & Dragons 5ª Edición**
+
+> Basado en el Manual del Jugador 5e y la Guía de Xanathar para Todo
+
+---
+
+## 📋 Índice
+
+1. [Descripción del Proyecto](#descripción-del-proyecto)
+2. [Características Actuales](#características-actuales)
+3. [Roadmap - Funcionalidades a Implementar](#roadmap---funcionalidades-a-implementar)
+4. [Estructura del Proyecto](#estructura-del-proyecto)
+5. [Tecnologías Utilizadas](#tecnologías-utilizadas)
+6. [Cómo Contribuir](#cómo-contribuir)
+
+---
+
+## 🎯 Descripción del Proyecto
+
+Aplicación web para la creación, gestión y seguimiento de personajes de D&D 5e. Permite a los jugadores crear cuentas, guardar sus personajes, gestionar hechizos, inventario y llevar un registro de sus aventuras.
+
+**Objetivo:** Facilitar la experiencia de juego tanto para jugadores nuevos como veteranos, automatizando cálculos y proporcionando acceso rápido a información de reglas.
+
+---
+
+## ✅ Características Actuales
+
+### Sistema de Usuarios
+- [x] Guardar jugadores con nombres
+- [x] LocalStorage para persistencia de datos
+
+### Hechizos
+- [x] Grimorio con hechizos de Clérigo
+- [x] Grimorio con hechizos de Druida
+- [x] Visualización básica de hechizos
+
+### Interfaz
+- [x] Diseño temático de fantasía
+- [x] Sistema de navegación básico
+
+---
+
+## 🚀 Roadmap - Funcionalidades a Implementar
+
+### 🔐 **FASE 1: Sistema de Cuentas Mejorado**
+**Prioridad: ALTA**
+
+- [ ] Sistema de registro de usuarios
+  - [ ] Formulario de registro (nombre, email, contraseña)
+  - [ ] Validación de campos
+  - [ ] Confirmación de contraseña
+- [ ] Sistema de login
+  - [ ] Formulario de inicio de sesión
+  - [ ] Validación de credenciales
+  - [ ] Sesión persistente
+- [ ] Gestión de perfiles
+  - [ ] Editar información de usuario
+  - [ ] Cambiar contraseña
+  - [ ] Eliminar cuenta
+
+**Tecnología:** LocalStorage con encriptación básica (hash de contraseñas)
+
+---
+
+### ⚔️ **FASE 2: Clases y Subclases**
+**Prioridad: ALTA**
+
+#### Clases Base (12 clases de D&D 5e)
+
+- [ ] **Bárbaro**
+  - Dado de Golpe: d12
+  - Salvaciones: Fuerza, Constitución
+  - Habilidades: 2 entre Trato con Animales, Atletismo, Intimidación, Naturaleza, Percepción, Supervivencia
+  - [ ] Subclases (Xanathar):
+    - [ ] Senda del Heraldo de la Tormenta
+    - [ ] Senda del Fanático Celoso
+
+- [ ] **Bardo**
+  - Dado de Golpe: d8
+  - Salvaciones: Destreza, Carisma
+  - Habilidades: 3 cualesquiera
+  - [ ] Subclases (Xanathar):
+    - [ ] Colegio de las Espadas
+    - [ ] Colegio del Glamour
+
+- [ ] **Brujo**
+  - Dado de Golpe: d8
+  - Salvaciones: Sabiduría, Carisma
+  - Habilidades: 2 entre Arcano, Engaño, Historia, Intimidación, Investigación, Naturaleza, Religión
+  - [ ] Subclases (Xanathar):
+    - [ ] El Celestial
+    - [ ] El Hexblade
+
+- [ ] **Clérigo**
+  - Dado de Golpe: d8
+  - Salvaciones: Sabiduría, Carisma
+  - Habilidades: 2 entre Historia, Medicina, Perspicacia, Persuasión, Religión
+  - [ ] Subclases (Xanathar):
+    - [ ] Dominio de la Forja
+    - [ ] Dominio de la Tumba
+
+- [ ] **Druida**
+  - Dado de Golpe: d8
+  - Salvaciones: Inteligencia, Sabiduría
+  - Habilidades: 2 entre Arcano, Trato con Animales, Medicina, Naturaleza, Percepción, Religión, Supervivencia
+  - [ ] Subclases (Xanathar):
+    - [ ] Círculo de los Sueños
+    - [ ] Círculo de los Pastores
+
+- [ ] **Explorador**
+  - Dado de Golpe: d10
+  - Salvaciones: Fuerza, Destreza
+  - Habilidades: 3 entre Trato con Animales, Atletismo, Perspicacia, Investigación, Naturaleza, Percepción, Sigilo, Supervivencia
+  - [ ] Subclases (Xanathar):
+    - [ ] Acechador Sombrío
+    - [ ] Maestro de Bestias (revisado)
+    - [ ] Cazador de Horizontes
+
+- [ ] **Guerrero**
+  - Dado de Golpe: d10
+  - Salvaciones: Fuerza, Constitución
+  - Habilidades: 2 entre Acrobacias, Atletismo, Historia, Intimidación, Percepción, Perspicacia, Supervivencia, Trato con Animales
+  - [ ] Subclases (Xanathar):
+    - [ ] Arquero Arcano
+    - [ ] Caballero Arcano
+    - [ ] Samurái
+
+- [ ] **Hechicero**
+  - Dado de Golpe: d6
+  - Salvaciones: Constitución, Carisma
+  - Habilidades: 2 entre Arcano, Engaño, Intuición, Intimidación, Persuasión, Religión
+  - [ ] Subclases (Xanathar):
+    - [ ] Magia de las Sombras
+    - [ ] Alma de Tormenta
+    - [ ] Magia Divina
+
+- [ ] **Mago**
+  - Dado de Golpe: d6
+  - Salvaciones: Inteligencia, Sabiduría
+  - Habilidades: 2 entre Arcano, Historia, Intuición, Investigación, Medicina, Religión
+  - [ ] Subclases (Xanathar):
+    - [ ] Magia de Guerra
+
+- [ ] **Monje**
+  - Dado de Golpe: d8
+  - Salvaciones: Fuerza, Destreza
+  - Habilidades: 2 entre Acrobacias, Atletismo, Historia, Intuición, Religión, Sigilo
+  - [ ] Subclases (Xanathar):
+    - [ ] Camino del Kensei
+    - [ ] Camino del Maestro Borracho
+    - [ ] Camino del Sol
+
+- [ ] **Paladín**
+  - Dado de Golpe: d10
+  - Salvaciones: Sabiduría, Carisma
+  - Habilidades: 2 entre Atletismo, Intuición, Intimidación, Medicina, Persuasión, Religión
+  - [ ] Subclases (Xanathar):
+    - [ ] Juramento de Conquista
+    - [ ] Juramento de Redención
+
+- [ ] **Pícaro**
+  - Dado de Golpe: d8
+  - Salvaciones: Destreza, Inteligencia
+  - Habilidades: 4 entre Acrobacias, Atletismo, Engaño, Intimidación, Intuición, Interpretación, Investigación, Percepción, Persuasión, Prestidigitación, Sigilo
+  - [ ] Subclases (Xanathar):
+    - [ ] Inquisitivo
+    - [ ] Explorador
+    - [ ] Espadachín
+
+---
+
+### 📖 **FASE 3: Sistema de Hechizos Avanzado**
+**Prioridad: ALTA**
+
+#### Gestión de Hechizos
+
+- [ ] **Base de datos completa de hechizos**
+  - [ ] Todos los hechizos del Manual del Jugador
+  - [ ] Hechizos exclusivos de la Guía de Xanathar
+  - [ ] Categorización por clase
+
+- [ ] **Información detallada de cada hechizo**
+  - [ ] Nombre y nivel (Cantrip, 1-9)
+  - [ ] Escuela de magia (Abjuración, Conjuración, etc.)
+  - [ ] Tiempo de lanzamiento (1 acción, 1 acción bonus, 1 minuto, etc.)
+  - [ ] Alcance/Rango
+  - [ ] Componentes (V, S, M con descripción de materiales)
+  - [ ] Duración (Instantáneo, Concentración, etc.)
+  - [ ] Descripción completa del efecto
+  - [ ] A niveles superiores (si aplica)
+
+- [ ] **Filtros y búsqueda**
+  - [ ] Filtrar por clase
+  - [ ] Filtrar por nivel de hechizo
+  - [ ] Filtrar por escuela de magia
+  - [ ] Filtrar por componentes (V, S, M)
+  - [ ] Filtrar por tiempo de lanzamiento
+  - [ ] Filtrar por ritual (sí/no)
+  - [ ] Filtrar por concentración (sí/no)
+  - [ ] Búsqueda por nombre
+  - [ ] Filtros combinados
+
+- [ ] **Sistema de Slots de Hechizo**
+  - [ ] Cálculo automático según nivel de personaje
+  - [ ] Tabla de slots por nivel (1-20)
+  - [ ] Marcadores de slots usados/disponibles
+  - [ ] Recuperación de slots (descanso corto/largo)
+  - [ ] Slots de Pacto del Brujo (reglas especiales)
+
+- [ ] **Grimorio Personal**
+  - [ ] Lista de hechizos conocidos/preparados por personaje
+  - [ ] Marcar hechizos favoritos
+  - [ ] Notas personales en hechizos
+  - [ ] Organización personalizada
+
+---
+
+### 📊 **FASE 4: Características del Personaje**
+**Prioridad: ALTA**
+
+#### Puntuaciones de Características
+
+- [ ] **Las 6 Características Principales**
+  - [ ] Fuerza (STR)
+  - [ ] Destreza (DEX)
+  - [ ] Constitución (CON)
+  - [ ] Inteligencia (INT)
+  - [ ] Sabiduría (WIS)
+  - [ ] Carisma (CHA)
+
+- [ ] **Sistema de asignación de puntos**
+  - [ ] Método estándar (15, 14, 13, 12, 10, 8)
+  - [ ] Compra de puntos (27 puntos)
+  - [ ] Tirada de dados (4d6, quitar el menor)
+  - [ ] Entrada manual
+
+- [ ] **Cálculos Automáticos**
+  - [ ] Modificadores de característica: `(puntuación - 10) / 2` (redondeado hacia abajo)
+  - [ ] Bonificaciones raciales aplicadas automáticamente
+  - [ ] Mejoras de características por nivel
+
+#### Estadísticas de Combate
+
+- [ ] **Puntos de Golpe (HP)**
+  - [ ] HP máximos = Dado de Golpe clase + modificador CON (nivel 1)
+  - [ ] HP adicionales por nivel = Promedio dado o tirada + modificador CON
+  - [ ] HP actuales vs HP máximos
+  - [ ] Barra visual de HP
+  - [ ] HP temporales
+
+- [ ] **Clase de Armadura (AC)**
+  - [ ] Cálculo base: 10 + modificador DES
+  - [ ] Modificadores por armadura equipada
+  - [ ] Bonificadores por escudo
+  - [ ] Habilidades especiales de clase
+  - [ ] Hechizos y efectos temporales
+
+- [ ] **Iniciativa**
+  - [ ] Cálculo: modificador DES + bonificadores
+  - [ ] Bonificador de competencia si aplica
+  - [ ] Ventaja/desventaja si aplica
+
+- [ ] **Velocidad**
+  - [ ] Velocidad base por raza
+  - [ ] Modificadores por armadura pesada
+  - [ ] Efectos de hechizos/habilidades
+  - [ ] Velocidades especiales (volar, nadar, trepar)
+
+#### Competencias
+
+- [ ] **Bonificador de Competencia**
+  - [ ] Tabla por nivel del personaje:
+    - Niveles 1-4: +2
+    - Niveles 5-8: +3
+    - Niveles 9-12: +4
+    - Niveles 13-16: +5
+    - Niveles 17-20: +6
+  - [ ] Aplicación automática a habilidades competentes
+
+- [ ] **Habilidades (Skills)**
+  - [ ] Lista completa de 18 habilidades con característica asociada:
+    - Acrobacias (DES)
+    - Arcano (INT)
+    - Atletismo (FUE)
+    - Engaño (CAR)
+    - Historia (INT)
+    - Interpretación (CAR)
+    - Intimidación (CAR)
+    - Investigación (INT)
+    - Juego de Manos (DES)
+    - Medicina (SAB)
+    - Naturaleza (INT)
+    - Percepción (SAB)
+    - Perspicacia (SAB)
+    - Persuasión (CAR)
+    - Religión (INT)
+    - Sigilo (DES)
+    - Supervivencia (SAB)
+    - Trato con Animales (SAB)
+  - [ ] Marcador de competencia por habilidad
+  - [ ] Experticia (Bardo, Pícaro): competencia x2
+  - [ ] Cálculo: modificador característica + bonificador competencia (si aplica)
+
+- [ ] **Salvaciones (Saving Throws)**
+  - [ ] Las 6 salvaciones (una por característica)
+  - [ ] Competencias según clase
+  - [ ] Cálculo: modificador característica + bonificador competencia (si aplica)
+
+- [ ] **Otras Competencias**
+  - [ ] Armaduras (ligera, media, pesada, escudos)
+  - [ ] Armas (simples, marciales, específicas)
+  - [ ] Herramientas
+  - [ ] Idiomas
+
+---
+
+### 📈 **FASE 5: Sistema de Niveles y Progresión**
+**Prioridad: MEDIA**
+
+#### Experiencia y Niveles
+
+- [ ] **Tabla de Experiencia (Niveles 1-20)**
+  ```
+  Nivel 1:  0 XP
+  Nivel 2:  300 XP
+  Nivel 3:  900 XP
+  Nivel 4:  2,700 XP
+  Nivel 5:  6,500 XP
+  Nivel 6:  14,000 XP
+  Nivel 7:  23,000 XP
+  Nivel 8:  34,000 XP
+  Nivel 9:  48,000 XP
+  Nivel 10: 64,000 XP
+  Nivel 11: 85,000 XP
+  Nivel 12: 100,000 XP
+  Nivel 13: 120,000 XP
+  Nivel 14: 140,000 XP
+  Nivel 15: 165,000 XP
+  Nivel 16: 195,000 XP
+  Nivel 17: 225,000 XP
+  Nivel 18: 265,000 XP
+  Nivel 19: 305,000 XP
+  Nivel 20: 355,000 XP
+  ```
+
+- [ ] **Sistema de XP**
+  - [ ] Añadir/restar XP manualmente
+  - [ ] Calculadora de XP por encuentro
+  - [ ] Barra de progreso visual
+  - [ ] Notificación al subir de nivel
+
+- [ ] **Subida de Nivel Automática**
+  - [ ] Detectar cuando se alcanza el XP necesario
+  - [ ] Incrementar HP (tirada o promedio)
+  - [ ] Aumentar bonificador de competencia si corresponde
+  - [ ] Desbloquear características de clase
+  - [ ] Desbloquear nuevos slots de hechizo
+  - [ ] Mejoras de característica (niveles 4, 8, 12, 16, 19)
+  - [ ] Registro histórico de niveles ganados
+
+- [ ] **Características por Nivel**
+  - [ ] Base de datos de características de cada clase por nivel
+  - [ ] Mostrar características actuales desbloqueadas
+  - [ ] Mostrar próximas características a desbloquear
+  - [ ] Descripción detallada de cada característica
+
+---
+
+### 🎒 **FASE 6: Inventario y Equipo**
+**Prioridad: MEDIA**
+
+#### Sistema de Mochila
+
+- [ ] **Gestión de Inventario**
+  - [ ] Lista de objetos del personaje
+  - [ ] Añadir/eliminar objetos
+  - [ ] Cantidad de cada objeto
+  - [ ] Peso por objeto
+  - [ ] Peso total transportado
+
+- [ ] **Capacidad de Carga**
+  - [ ] Capacidad = Fuerza × 15 libras
+  - [ ] Indicador visual de carga
+  - [ ] Alertas por sobrecarga
+  - [ ] Penalizaciones por peso excesivo
+
+- [ ] **Categorías de Objetos**
+  - [ ] Armas
+  - [ ] Armaduras
+  - [ ] Herramientas
+  - [ ] Objetos mágicos
+  - [ ] Consumibles (pociones, pergaminos)
+  - [ ] Objetos mundanos
+  - [ ] Tesoros
+
+- [ ] **Equipo Equipado**
+  - [ ] Slots de equipo (arma principal, secundaria, armadura, etc.)
+  - [ ] Efectos del equipo en estadísticas
+  - [ ] Requisitos de competencia
+  - [ ] Propiedades especiales
+
+- [ ] **Monedas**
+  - [ ] Cobre (CP)
+  - [ ] Plata (SP)
+  - [ ] Electro (EP)
+  - [ ] Oro (GP)
+  - [ ] Platino (PP)
+  - [ ] Conversor de monedas
+  - [ ] Peso de las monedas
+
+---
+
+### 📝 **FASE 7: Diario de Aventuras**
+**Prioridad: MEDIA-BAJA**
+
+#### Sistema de Notas
+
+- [ ] **Diario Personal**
+  - [ ] Entrada de texto libre
+  - [ ] Editor de texto enriquecido (negrita, cursiva, listas)
+  - [ ] Fecha automática de entradas
+  - [ ] Organización por sesiones
+
+- [ ] **Categorías de Notas**
+  - [ ] Registro de sesiones de juego
+  - [ ] NPCs encontrados
+  - [ ] Localizaciones visitadas
+  - [ ] Misiones activas/completadas
+  - [ ] Tesoros encontrados
+  - [ ] Eventos importantes
+
+- [ ] **Búsqueda y Filtros**
+  - [ ] Buscar en notas
+  - [ ] Filtrar por categoría
+  - [ ] Filtrar por fecha
+  - [ ] Etiquetas personalizadas
+
+- [ ] **Registro de Combates**
+  - [ ] Historial de encuentros
+  - [ ] Enemigos derrotados
+  - [ ] XP ganada por encuentro
+  - [ ] Tesoro obtenido
+
+---
+
+### 🎨 **FASE 8: Mejoras de UI/UX**
+**Prioridad: BAJA**
+
+- [ ] **Diseño Responsive**
+  - [ ] Adaptación a móviles
+  - [ ] Adaptación a tablets
+  - [ ] Menús táctiles
+
+- [ ] **Temas Visuales**
+  - [ ] Modo oscuro/claro
+  - [ ] Temas por clase
+  - [ ] Personalización de colores
+
+- [ ] **Accesibilidad**
+  - [ ] Alto contraste
+  - [ ] Tamaños de texto ajustables
+  - [ ] Navegación por teclado
+  - [ ] Lector de pantalla compatible
+
+- [ ] **Animaciones**
+  - [ ] Transiciones suaves
+  - [ ] Efectos de tiradas de dados
+  - [ ] Animaciones de subida de nivel
+  - [ ] Feedback visual de acciones
+
+---
+
+### 🔧 **FASE 9: Herramientas Adicionales**
+**Prioridad: BAJA**
+
+- [ ] **Generadores**
+  - [ ] Generador de nombres aleatorios
+  - [ ] Generador de trasfondo
+  - [ ] Generador de personalidad/ideales/vínculos/defectos
+
+- [ ] **Calculadoras**
+  - [ ] Calculadora de daño
+  - [ ] Calculadora de peso
+  - [ ] Calculadora de alcance de hechizos
+
+- [ ] **Simuladores**
+  - [ ] Simulador de tiradas de dados
+  - [ ] Historial de tiradas
+  - [ ] Estadísticas de tiradas
+
+- [ ] **Compartir Personaje**
+  - [ ] Exportar ficha en PDF
+  - [ ] Exportar en JSON
+  - [ ] Importar personaje
+  - [ ] Compartir link (si migra a base de datos)
+
+---
+
+## 🏗️ Estructura del Proyecto
+
+```
+dnd-character-tracker/
+│
+├── index.html              # Página principal
+├── README.md              # Este archivo
+│
+├── css/
+│   ├── style.css          # Estilos principales
+│   ├── classes.css        # Estilos específicos de clases
+│   └── responsive.css     # Media queries
+│
+├── js/
+│   ├── main.js            # Script principal
+│   ├── auth.js            # Sistema de autenticación
+│   ├── character.js       # Lógica de personajes
+│   ├── spells.js          # Sistema de hechizos
+│   ├── inventory.js       # Sistema de inventario
+│   ├── leveling.js        # Sistema de niveles
+│   ├── combat.js          # Cálculos de combate
+│   ├── diary.js           # Diario de aventuras
+│   └── utils.js           # Funciones auxiliares
+│
+├── data/
+│   ├── classes.json       # Datos de clases
+│   ├── subclasses.json    # Datos de subclases
+│   ├── spells.json        # Base de datos de hechizos
+│   ├── races.json         # Datos de razas
+│   ├── backgrounds.json   # Trasfondos
+│   └── items.json         # Objetos y equipo
+│
+└── assets/
+    ├── images/            # Imágenes y sprites
+    ├── icons/             # Iconos de clases/hechizos
+    └── fonts/             # Fuentes personalizadas
+```
+
+---
+
+## 💻 Tecnologías Utilizadas
+
+### Frontend
+- **HTML5** - Estructura
+- **CSS3** - Estilos y diseño
+- **JavaScript (Vanilla)** - Lógica de aplicación
+
+### Almacenamiento
+- **LocalStorage** - Persistencia de datos local
+
+### Herramientas de Desarrollo
+- **Netlify** - Hosting y despliegue
+- **Git/GitHub** - Control de versiones
+
+---
+
+## 📚 Referencias de D&D
+
+### Manuales Utilizados
+- **Player's Handbook (5e)** - Manual del Jugador 5ª Edición
+- **Xanathar's Guide to Everything** - Guía de Xanathar para Todo
+
+### Recursos Online
+- [D&D Beyond](https://www.dndbeyond.com/) - Referencia oficial
+- [Roll20 Compendium](https://roll20.net/compendium/dnd5e/) - Reglas y hechizos
+- [5e SRD](https://www.5esrd.com/) - Sistema de Referencia de D&D 5e
+
+---
+
+## 🎯 Prioridades de Desarrollo
+
+### Sprint 1 (Corto plazo - 2 semanas)
+1. Sistema de cuentas mejorado
+2. Implementar las 12 clases base
+3. Características del personaje (stats, HP, AC)
+
+### Sprint 2 (Medio plazo - 1 mes)
+1. Base de datos completa de hechizos
+2. Sistema de filtros de hechizos
+3. Slots de hechizo por nivel
+
+### Sprint 3 (Medio plazo - 1 mes)
+1. Sistema de subclases
+2. Sistema de niveles y XP
+3. Mejoras de características
+
+### Sprint 4 (Largo plazo - 2 meses)
+1. Sistema de inventario
+2. Diario de aventuras
+3. Mejoras de UI/UX
+
+---
+
+## 🤝 Cómo Contribuir
+
+Este proyecto está en desarrollo activo. Si quieres contribuir:
+
+1. **Reportar bugs**: Abre un issue describiendo el problema
+2. **Sugerir características**: Propón nuevas funcionalidades
+3. **Enviar código**: Fork el proyecto y envía un pull request
+
+---
+
+## 📄 Licencia
+
+Este proyecto es de código abierto para uso educativo y personal.
+
+**Nota Legal:** Dungeons & Dragons, D&D y sus logos son propiedad de Wizards of the Coast LLC. Este proyecto es una herramienta no oficial creada por fans y no está afiliado con Wizards of the Coast.
+
+---
+
+## 📞 Contacto
+
+**Proyecto:** D&D Character Tracker  
+**URL:** https://dnd-chartraker.netlify.app/
+
+---
+
+## 📝 Notas de Desarrollo
+
+### Convenciones de Código
+
+**JavaScript:**
+```javascript
+// Usar camelCase para variables y funciones
+let characterName = "Gandalf";
+function calculateModifier(score) { }
+
+// Usar PascalCase para clases
+class Character { }
+
+// Constantes en UPPER_SNAKE_CASE
+const MAX_LEVEL = 20;
+```
+
+**CSS:**
+```css
+/* Usar kebab-case para clases */
+.character-sheet { }
+.spell-list { }
+
+/* BEM para componentes complejos */
+.card__header { }
+.card__body--highlighted { }
+```
+
+### Estándares de Datos
+
+**Estructura de Personaje (LocalStorage):**
+```json
+{
+  "userId": "string",
+  "characterName": "string",
+  "class": "string",
+  "subclass": "string",
+  "level": "number",
+  "xp": "number",
+  "abilities": {
+    "str": "number",
+    "dex": "number",
+    "con": "number",
+    "int": "number",
+    "wis": "number",
+    "cha": "number"
+  },
+  "hp": {
+    "current": "number",
+    "max": "number",
+    "temp": "number"
+  },
+  "spells": ["array of spell IDs"],
+  "inventory": ["array of item objects"],
+  "diary": ["array of diary entries"]
+}
+```
+
+---
+
+## 🐛 Bugs Conocidos
+
+_No hay bugs reportados actualmente_
+
+---
+
+## ✨ Changelog
+
+### v1.0.0 (Actual)
+- ✅ Sistema básico de usuarios con LocalStorage
+- ✅ Grimorio con hechizos de Clérigo y Druida
+- ✅ Interfaz básica funcional
+
+### v2.0.0 (En desarrollo)
+- 🚧 Sistema de cuentas con login/registro
+- 🚧 12 clases de D&D 5e
+- 🚧 Subclases de Xanathar
+- 🚧 Sistema completo de características
+
+---
+
+## 🎲 Easter Eggs
+
+_"¿Has probado a escribir 'Elminster' en el nombre de usuario?"_
+
+---
+
+**¡Que la fortuna acompañe tus tiradas!** 🎲✨
